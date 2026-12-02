@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>탑 로드(Top Lords) 132서버 종합 공략집</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-2: #1e2c44;
+      --surface-3: #0f172a;
+      --border: #2a3a56;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --green: #34d399;
+      --red: #f87171;
+      --purple: #c084fc;
+      --gold-grad: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    header {
+      background: linear-gradient(135deg, #1b2842 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 4px 11px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge.secondary {
+      background: rgba(56, 189, 248, 0.12); color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .badge.green {
+      background: rgba(52, 211, 153, 0.12); color: var(--green);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    h1 { font-size: 1.68rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; }
+
+    .coupon-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;
+    }
+    .coupon-info { font-size: 0.9rem; }
+    .coupon-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700; color: var(--accent); background: rgba(15, 23, 42, 0.75);
+      padding: 3px 8px; border-radius: 6px; margin: 0 4px;
+    }
+    .btn {
+      background: var(--accent); color: #0f172a; font-weight: 700; font-size: 0.85rem;
+      border: none; border-radius: 8px; padding: 7px 14px; cursor: pointer;
+      transition: opacity 0.15s ease; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    .btn.ghost {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 10px; padding: 9px 15px; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface); }
+    .tab-btn.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 20px 22px; margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card h3 { font-size: 0.98rem; font-weight: 700; margin: 18px 0 8px; color: var(--accent); }
+    .card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 10px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { background: var(--surface-2); color: var(--text); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: rgba(245, 158, 11, 0.08); }
+
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .pill.s { background: rgba(245, 158, 11, 0.22); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .pill.a { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; border: 1px solid rgba(192,132,252,0.3); }
+    .pill.tribe { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+    .pill.ranger { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+    .pill.legion { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .pill.tier0 { background: rgba(248, 113, 113, 0.2); color: #fda4af; border: 1px solid rgba(248,113,113,0.4); }
+    .pill.tier1 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .pill.tier2 { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .pill.tier3 { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.3); }
+    .pill.star { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    ul.clean { list-style: none; display: grid; gap: 8px; }
+    ul.clean li {
+      background: rgba(11, 17, 32, 0.55); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; color: #e2e8f0;
+    }
+    ul.clean li strong { color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+    .mini-box {
+      background: rgba(11, 17, 32, 0.6); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px;
+    }
+    .mini-box .title { font-weight: 700; color: var(--accent); margin-bottom: 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
+    .mini-box p { font-size: 0.87rem; margin: 0; color: #cbd5e1; }
+
+    /* Retainer Spotlight Cards */
+    .retainer-card {
+      background: linear-gradient(145deg, rgba(30, 44, 68, 0.7) 0%, rgba(11, 17, 32, 0.85) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .retainer-card.gold { border-color: rgba(245, 158, 11, 0.45); }
+    .retainer-card.purple { border-color: rgba(192, 132, 252, 0.4); }
+    .retainer-head {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .retainer-avatar {
+      width: 72px; height: 72px; border-radius: 14px; object-fit: cover;
+      border: 2px solid var(--accent); background: #0f172a; flex-shrink: 0;
+    }
+    .retainer-card.purple .retainer-avatar { border-color: var(--purple); }
+    .retainer-meta h3 { margin: 0 0 4px !important; font-size: 1.05rem; color: var(--text) !important; }
+    .retainer-meta .sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* Hero Portrait Cards */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .hero-card {
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .hero-card:hover { border-color: rgba(245, 158, 11, 0.5); transform: translateY(-1px); }
+    .hero-card.s-tier { border-left: 3px solid var(--accent); }
+    .hero-card.a-tier { border-left: 3px solid var(--purple); }
+    .hero-portrait {
+      width: 68px; height: 68px; border-radius: 12px; object-fit: cover; object-position: top center;
+      border: 2px solid var(--border); background: #0f172a; flex-shrink: 0;
+    }
+    .hero-card.s-tier .hero-portrait { border-color: rgba(245, 158, 11, 0.7); }
+    .hero-body { flex: 1; min-width: 0; }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 5px; }
+    .hero-name { font-weight: 800; font-size: 0.98rem; color: var(--text); margin-right: 2px; }
+    .hero-desc { font-size: 0.83rem; color: #cbd5e1; margin-bottom: 7px; line-height: 1.5; }
+    .hero-specs {
+      display: flex; flex-direction: column; gap: 3px;
+      font-size: 0.79rem; color: var(--muted);
+      background: rgba(30, 44, 68, 0.5); border-radius: 8px; padding: 6px 8px;
+    }
+    .hero-specs strong { color: #e2e8f0; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filter-btn {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--blue); color: #0f172a; border-color: var(--blue); }
+
+    .warn-box {
+      background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: 12px; padding: 14px 16px; font-size: 0.89rem; color: #fecaca;
+    }
+    .warn-box strong { color: var(--red); }
+
+    .tip-box {
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 12px; padding: 14px 16px; font-size: 0.89rem; color: #d1fae5;
+      margin-top: 12px;
+    }
+    .tip-box strong { color: var(--green); }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(11, 17, 32, 0.55); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; cursor: pointer;
+    }
+    .check-item input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--green); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    footer {
+      margin-top: 32px; text-align: center; color: var(--muted); font-size: 0.82rem;
+    }
+    @media (max-width: 600px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .retainer-avatar, .hero-portrait { width: 58px; height: 58px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">⚔️ 탑 로드 (Top Lords) · 132서버</span>
+        <span class="badge secondary" id="last-updated">🔄 최종 업데이트: 2026-12-03</span>
+        <span class="badge green">v1.0.45~46 반영 · 초상화 포함</span>
+      </div>
+      <h1>탑 로드(Top Lords) 132서버 종합 공략집</h1>
+      <p class="subtitle">과금 전용 영구 가치(건설 인력·학자탑·해서웨이·드리앙) · 영웅 성급 컷 · 신하·전쟁 병기 · 일일 루틴</p>
+    </header>
+
+    <div class="coupon-bar">
+      <div class="coupon-info">
+        🎁 <strong>2026년 12월 쿠폰</strong>:
+        <span class="coupon-code" id="coupon-text">THANKSM4Q9</span>
+        <span style="color: var(--muted); font-size: 0.84rem;">(마감: 12/03 08:59 KST · 공식 웹 교환 페이지에서 UID 입력)</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="copyCoupon()">코드 복사</button>
+        <a class="btn ghost" href="https://www.ldshop.gg/kr/blog/top-lords/top-lords-code.html" target="_blank" rel="noopener">입력법 보기</a>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="spending">💰 과금 우선순위 (전용 가치·성급 컷)</button>
+      <button class="tab-btn" data-tab="heroes">🛡️ 영웅 성급 컷·티어 (이미지)</button>
+      <button class="tab-btn" data-tab="systems">🏰 신하(해서웨이·드리앙)·학자탑·병기</button>
+      <button class="tab-btn" data-tab="daily">✅ 일일 루틴</button>
+      <button class="tab-btn" data-tab="sources">📚 출처·업데이트 로그</button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: SPENDING PRIORITY (PAID-ONLY VALUE & BREAKPOINTS)              -->
+    <!-- ===================================================================== -->
+    <section id="tab-spending" class="tab-panel active">
+      <div class="card">
+        <h2>💎 무과금은 못 얻는「과금 전용 영구 가치」우선순위</h2>
+        <p>단순 자원·가속 팩은 시간이 지나면 사라지지만, <strong>건설 대기열·학자탑 II·특수 신하(해서웨이/드리앙)·월정액 4부대·영웅 성급 돌파</strong>는 계정 수명 내내 복리로 누적됩니다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>순위</th>
+                <th>과금 항목</th>
+                <th>예상 비용대</th>
+                <th>과금 전용 핵심 가치 &amp; 목표 컷</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><span class="pill tier0">0순위 (필수)</span></td>
+                <td><strong>건설 인력 추가<br>(2·3번째 건설 대기열)</strong></td>
+                <td>~₩15,000대<br>(영구 해금)</td>
+                <td><strong>계정 효율 1위.</strong> 무과금은 보석으로 임시 대여만 가능. 성 1→30 기본 건설 시간만 354일이므로 2번째 대기열 영구 해금은 필수. 성 업그레이드 중 다음 레벨 선행 건물(병영+진영 / 연맹요새+학자탑 I)을 병렬로 미리 올려 대기 시간 제로화.</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><span class="pill tier0">0순위 (필수)</span></td>
+                <td><strong>학자탑 II<br>(2번째 연구 대기열)</strong></td>
+                <td>영구 해금 패키지</td>
+                <td><strong>후반부 성장 격차 핵심.</strong> 경제·연맹대결·병사·왕실 근위대(T10)·영웅 트리는 코인 수백억과 수백 일이 소모됨. 연구 대기열 2개를 상시 가동해야 T10·1군 전투력에서 뒤처지지 않음.</td>
+              </tr>
+              <tr>
+                <td><span class="pill tier1">1순위 (최상)</span></td>
+                <td><strong>해서웨이 (Hathaway)<br>VIP 1~7 전용 패키지</strong></td>
+                <td>입문 ~₩8,000 (€5.99)<br><strong>4성/Lv.80 ~€222</strong><br>풀 ~€342</td>
+                <td><strong>과금 전용 매일 자원·UR조각 엔진.</strong> 본성 배치 시 첩보 임무마다 추가 보물 상자 지급.<br>• <strong>소과금 컷:</strong> VIP 1(1성/Lv.1) ~ VIP 3(3성/Lv.40, 첩보당 3상자)<br>• <strong>핵심 효율 컷:</strong> <strong>VIP 6 (구 4성 후반 / Lv.80, 누적 385토큰) → 프리미엄(Deluxe) 상자 해금!</strong> (UR 만능 조각·UR 장식물 드롭)</td>
+              </tr>
+              <tr>
+                <td><span class="pill tier1">1순위 (최상)</span></td>
+                <td><strong>초회 충전 &amp; 월정액<br>(30일 패스)</strong></td>
+                <td>소액 / 월정액</td>
+                <td><strong>초회 충전</strong>은 가성비 최고. <strong>월정액</strong>은 매일 보석·가속 수급 + <strong>4번째 행군 부대 슬롯</strong>(집결·채집·몬스터 동시 운용에 매우 유리).</td>
+              </tr>
+              <tr>
+                <td><span class="pill tier2">2순위 (추천)</span></td>
+                <td><strong>영웅 배틀패스 (슈퍼)<br>&amp; 전사 패스 / 성장 기금</strong></td>
+                <td>패스별 상이<br>(20레벨 완주 필수)</td>
+                <td>• <strong>영웅 패스(슈퍼):</strong> UR 만능 조각 <strong>80개</strong> + 스킬 메달 <strong>39,000개</strong> (프리미엄 대비 UR 조각 4배! 1군 4성 돌파 지름길)<br>• <strong>전사 패스:</strong> <strong>사나다 유키무라 조각 130개</strong> + 보석 4,000 + 모집권 40장<br>• <strong>성 성장 기금:</strong> 성 레벨 달성 시 대량 보석 확정 페이백</td>
+              </tr>
+              <tr>
+                <td><span class="pill tier2">2순위 (선택)</span></td>
+                <td><strong>핵심 UR 영웅 4성 돌파<br>(이벤트·조기 해금)</strong></td>
+                <td>누적 475조각<br>(0→4성 기준)</td>
+                <td>클레오파트라·에드워드·프리드리히 1세 등은 주점 무료 풀 합류가 시즌 3~4로 매우 늦음. <strong>4성(4스킬 패시브 해금 + 스킬 Lv.20)</strong>이 딜러·탱커의 진짜 성능 완성선.</td>
+              </tr>
+              <tr>
+                <td><span class="pill tier3">3순위 (핵과금)</span></td>
+                <td><strong>드리앙 (Derian)<br>VIP 8~14 전용 패키지</strong></td>
+                <td>입문 ~€24 (VIP 8)<br>풀 ~€684 (VIP 14)</td>
+                <td>본성 배치 시 <strong>전 영웅 공격력 +500~1,000 &amp; 행군 규모 +1~+10</strong> 영구 증가. 단, 1군 UR 4~5성 완성 전에는 투자 비효율. <strong>입문 컷은 VIP 8 패키지 1개(Lv.20, 행군 +2)</strong>, 본격 투자는 집결장/상위 랭커 단계.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HATHAWAY & DERIAN QUICK SPOTLIGHT -->
+      <div class="card">
+        <h2>👑 특수 신하(과금 전용) — 해서웨이 vs 드리앙 성급·레벨 컷 요약</h2>
+        <p>1.0.45 패치로 기존 26랭크(구 1~5성 체감 구간)가 <strong>호감도 100레벨(총 585토큰)</strong>로 개편되었으며, 실제 성능 점프는 <strong>Lv.1 · 20 · 40 · 60 · 80 · 100</strong> 6개 컷에서 발생합니다. (<a href="https://toplordshq.com/ko/guides/special-workers/" target="_blank" rel="noopener">Top Lords HQ 데이터</a>)</p>
+        <div class="grid-2">
+          <div class="retainer-card gold">
+            <div class="retainer-head">
+              <img class="retainer-avatar" src="assets/img/hathaway.webp" alt="해서웨이 (Hathaway)" />
+              <div class="retainer-meta">
+                <h3>해서웨이 (Chamberlain Hathaway)</h3>
+                <div class="sub">VIP 1~7 전용 · 첩보 임무 추가 보물 상자</div>
+                <div style="margin-top:4px;"><span class="pill tier1">추천 컷: Lv.1(입문) → Lv.40(3상자) → Lv.80(프리미엄 상자!)</span></div>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+              <table>
+                <thead><tr><th>레벨 (구 성급)</th><th>누적 토큰</th><th>VIP 구간</th><th>첩보당 상자 / 일일 상한</th></tr></thead>
+                <tbody>
+                  <tr><td>Lv.1 (1★)</td><td>10</td><td>VIP 1 (€5.99)</td><td>일반 1개 / 일 5개</td></tr>
+                  <tr><td>Lv.20 (2★)</td><td>35</td><td>VIP 1~2 (€18)</td><td>일반 2개 / 일 10개</td></tr>
+                  <tr><td>Lv.40 (3★)</td><td>85</td><td>VIP 1~3 (€42)</td><td>일반 3개 / 일 15개</td></tr>
+                  <tr><td>Lv.60 (4★)</td><td>185</td><td>VIP 1~4 (€102)</td><td>일반 4개 / 일 20개</td></tr>
+                  <tr class="highlight-row"><td><strong>Lv.80 (4★+)</strong></td><td><strong>385</strong></td><td><strong>VIP 1~6 (€222)</strong></td><td>⭐ <strong>프리미엄(Deluxe) 4개 / 일 25개</strong></td></tr>
+                  <tr><td>Lv.100 (5★)</td><td>585</td><td>VIP 1~7 (€342)</td><td>프리미엄(Deluxe) 5개 / 일 30개</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="warn-box" style="padding:10px 12px; font-size:0.82rem;">
+              <strong>⚠️ 주의:</strong> 60일 「정무관 해서웨이」 이벤트 기간 중 <strong>왕국 이전 시 누적 상자 즉시 삭제</strong>! 또한 VIP 7까지 너무 일찍 전부 구매하면 이벤트가 조기 종료되니 페이스를 조절하세요.
+            </div>
+          </div>
+
+          <div class="retainer-card purple">
+            <div class="retainer-head">
+              <img class="retainer-avatar" src="assets/img/derian.webp" alt="드리앙 (Derian)" />
+              <div class="retainer-meta">
+                <h3>드리앙 (Master-at-Arms Derian)</h3>
+                <div class="sub">VIP 8~14 전용 · 전 영웅 공격력 + 행군 규모</div>
+                <div style="margin-top:4px;"><span class="pill tier3">추천 컷: 1군 완성 후 VIP 8(Lv.20) → 핵과금 Lv.60~100</span></div>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;">
+              <table>
+                <thead><tr><th>레벨 (구 성급)</th><th>누적 토큰</th><th>VIP 구간</th><th>전 영웅 공격력 / 행군 규모</th></tr></thead>
+                <tbody>
+                  <tr><td>Lv.1 (1★)</td><td>10</td><td>—</td><td>+500 / 행군 +1</td></tr>
+                  <tr class="highlight-row"><td><strong>Lv.20 (2★)</strong></td><td><strong>35</strong></td><td><strong>VIP 8 (€24)</strong></td><td><strong>+600 / 행군 +2 (가성비 컷)</strong></td></tr>
+                  <tr><td>Lv.40 (3★)</td><td>85</td><td>VIP 8~9 (€84)</td><td>+700 / 행군 +4</td></tr>
+                  <tr><td>Lv.60 (4★)</td><td>185</td><td>VIP 8~10 (€204)</td><td>+800 / 행군 +6</td></tr>
+                  <tr><td>Lv.80 (4★+)</td><td>385</td><td>VIP 8~12 (€444)</td><td>+900 / 행군 +8</td></tr>
+                  <tr><td>Lv.100 (5★)</td><td>585</td><td>VIP 8~14 (€684)</td><td>+1,000 / 행군 +10</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tip-box" style="padding:10px 12px; font-size:0.82rem; margin-top:0;">
+              <strong>💡 투자 팁:</strong> 공격력은 매 레벨 +5씩 오르지만 <strong>행군 규모는 20·40·60·80·100 컷에서만 상승</strong>합니다. 소·중과금은 VIP 8 팩 1개(Lv.20)까지만 보거나 1군 UR 4성 완성 이후로 미루세요.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIP & TIMING -->
+      <div class="card">
+        <h2>⏱️ 같은 돈을 써도 2배 효율 — VIP 핵심 구간 &amp; 연맹 대결(VS) 결제 리듬</h2>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="mini-box">
+            <div class="title">👑 VIP 핵심 구간 (무료 출석 + 패키지 자연 달성)</div>
+            <p>
+              • <strong>VIP 4~5 (5,000~10,000pt):</strong> 현상금 자동 파견, 건설 속도 <strong>+20%</strong><br>
+              • <strong>VIP 8 (50,000pt):</strong> 건설 +30%, 생산 +20%, 레이스 투 에이스 페이즈 변경 해금<br>
+              • <strong>VIP 10 (150,000pt):</strong> ⭐ <strong>매일 무료 UR 만능 조각 지급 시작!</strong> 전 영웅 스탯 +2.5%<br>
+              <span style="color:var(--muted); font-size:0.81rem;">※ 보석으로 VIP 포인트 직접 구매(1보석=1pt)는 비효율. 매일 무료 VIP 선물(100~300pt)과 패키지 동봉 포인트로 올리세요.</span>
+            </p>
+          </div>
+          <div class="mini-box">
+            <div class="title">⚡ 1+1 결제 타이밍 3원칙</div>
+            <p>
+              1. <strong>연맹 대결(VS) 기간 결제:</strong> 모든 유료 패키지의 <strong>보석 1개당 30점</strong> 적립 (보석 사용은 0점! 구매만 점수 인정)<br>
+              2. <strong>충전 이벤트(Top-up) 중첩:</strong> 건설 인력·학자탑·해서웨이 팩을 Top-up + 목요일(영웅)/토요일(섬멸)에 맞춰 구매<br>
+              3. <strong>보석 2배 초회 보너스:</strong> 같은 가격대 반복 전 각 티어별 1회씩 우선 소진
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>요일 (VS)</th><th>테마</th><th>핵심 점수 및 추천 투자 대상</th></tr></thead>
+            <tbody>
+              <tr><td><strong>월 (1일차)</strong></td><td>정보 훈련</td><td>전쟁 병기(구 그리핀) 재료, 첩보 임무 스태미나 (해서웨이 상자 회수 연동)</td></tr>
+              <tr><td><strong>화 (2일차)</strong></td><td>성 확장</td><td>건설 가속(분당 50점), UR 장식물(100,000점), 신하 모집권(1,500점)</td></tr>
+              <tr><td><strong>수 (3일차)</strong></td><td>기술 연구</td><td>학자탑 연구 가속, 명예 훈장(Medals of Honor)</td></tr>
+              <tr class="highlight-row"><td><strong>목 (4일차) ⭐</strong></td><td><strong>영웅 성장</strong></td><td><strong>영웅 패키지·모집(1,500점), UR 조각(10,000점), 스킬 메달 소모 최적일</strong></td></tr>
+              <tr><td><strong>금 (5일차)</strong></td><td>병사 훈련</td><td>훈련 가속, 고티어 병사 훈련, 광석·선철(훈련 패스 연동)</td></tr>
+              <tr class="highlight-row"><td><strong>토 (6일차) ⭐</strong></td><td><strong>적 섬멸</strong></td><td>치료 및 가속 · <strong>승리 시 대결 점수 4점(평일의 2배)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>🚫 절대 피해야 할 비효율 과금</h3>
+        <div class="warn-box">
+          <strong>비추천 5가지:</strong> ① 20레벨 완주 못 할 배틀패스 구매 · ② 보석으로 VIP 포인트 직접 구매 · ③ 확률형 미스터리 보급 상자(Mystery Supply Chests) · ④ 채집 가능한 기본 자원 패키지 · ⑤ 점수 날이 아닌 건설/연구 즉시 완료 결제
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: HEROES (STAR BREAKPOINTS + PORTRAIT CARDS)                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-heroes" class="tab-panel">
+      <div class="card">
+        <h2>⭐ 영웅 몇 성을 만들어야 제 역할을 하는가? (성급 돌파 컷 &amp; 조각표)</h2>
+        <p>탑 로드에서 영웅의 성급은 <strong>스킬 최대 레벨 상한</strong>과 <strong>4번째 패시브(Ultimate Potential) 해금</strong>을 결정합니다. 성급이 낮은 S티어보다 4성 이상 잘 키운 A티어가 실전에서 훨씬 강합니다. (<a href="https://toplordshq.com/ko/guides/hero-skills/" target="_blank" rel="noopener">Top Lords HQ 스킬·성급 데이터</a>)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>성급</th>
+                <th>단계 조각</th>
+                <th>누적 조각 (0→N성)</th>
+                <th>스킬 최대 Lv</th>
+                <th>스킬당 메달</th>
+                <th>실전 역할 평가 (핵심 컷)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill star">★ 1성</span></td>
+                <td>25 (5×5)</td>
+                <td>25 (+모집 10)</td>
+                <td>Lv.1</td>
+                <td>0</td>
+                <td>도감/초반 임시용. 실전 투입 불가.</td>
+              </tr>
+              <tr>
+                <td><span class="pill star">★★ 2성</span></td>
+                <td>50 (10×5)</td>
+                <td>75</td>
+                <td>Lv.5</td>
+                <td>2,800</td>
+                <td>초반 몬스터·스테이지 밀기용.</td>
+              </tr>
+              <tr>
+                <td><span class="pill star">★★★ 3성</span></td>
+                <td>100 (20×5)</td>
+                <td><strong>175</strong></td>
+                <td>Lv.10</td>
+                <td>19,300</td>
+                <td><strong>1차 실전 투입 컷.</strong> 탱커(클레오파트라·라그나르)·서폿(샤를 마르텔)은 3성부터 1군 기용 가능.</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><span class="pill s">★★★★ 4성 ⭐</span></td>
+                <td>300 (60×5)</td>
+                <td><strong>475</strong></td>
+                <td><strong>Lv.20 + 4스킬 해금!</strong></td>
+                <td>165,300</td>
+                <td>🔥 <strong>진짜 역할 완성 컷!</strong> 영웅 Lv.31+4성 달성 시 <strong>4번째 고유 패시브(Ultimate Potential) 무료 해금</strong>. 모든 딜러·주력 탱커의 필수 목표선.</td>
+              </tr>
+              <tr>
+                <td><span class="pill a">★★★★★ 5성</span></td>
+                <td>500 (100×5)</td>
+                <td><strong>975</strong></td>
+                <td>Lv.30 (풀강)</td>
+                <td>635,300</td>
+                <td><strong>종결선.</strong> 3스킬 풀강 시 총 1,905,900 메달 필요. PvP 최상위·집결장 1군 완성 단계.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip-box">
+          <strong>💡 육성 핵심:</strong> 같은 진영 5명 편성 시 <strong>HP·공격·방어 +20% 진영 버프</strong>가 발동합니다. 범용 UR 조각은 1군 5명이 확정될 때까지 아끼고, <strong>1명씩 4성(475조각)을 찍어 4스킬을 여는 것</strong>이 골고루 3성 만드는 것보다 훨씬 강합니다. (※ SSR→UR 승급 영웅인 아미나·아퀼루스·비요른·랜슬롯·레온은 조각 2배 소모)
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ UR 영웅 도감 · 추천 성급 컷 · 스킬 순서 (진영 필터)</h2>
+        <p>주점 무료 풀 합류가 늦은 영웅(시즌 3~4)일수록 이벤트/과금으로 조기 확보할 때의 PvP·보스 격차가 큽니다.</p>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterHeroes('all', this)">전체 (15 UR)</button>
+          <button class="filter-btn" onclick="filterHeroes('tribe', this)">🔥 부족 (Tribe)</button>
+          <button class="filter-btn" onclick="filterHeroes('ranger', this)">🏹 레인저 (Ranger)</button>
+          <button class="filter-btn" onclick="filterHeroes('legion', this)">🛡️ 군단 (Legion)</button>
+          <button class="filter-btn" onclick="filterHeroes('s-only', this)">⭐ S티어만 보기</button>
+        </div>
+
+        <div class="hero-grid" id="hero-grid">
+          <!-- S TIER -->
+          <div class="hero-card s-tier" data-faction="ranger" data-tier="s">
+            <img class="hero-portrait" src="assets/img/hero-cleopatra.webp" alt="클레오파트라" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">클레오파트라</span>
+                <span class="pill s">S티어</span>
+                <span class="pill ranger">레인저</span>
+                <span class="pill tier3">탱커</span>
+              </div>
+              <div class="hero-desc">아군 5명 전체 피해 감소. 보스·공격·주둔·선봉대 전 모드 부동의 0티어 탱커.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 3★부터 실전 기용 / <strong>4★ 핵심 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 3 → 2 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 시즌 3 (조기 획득은 이벤트/과금 가치 최상)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card s-tier" data-faction="tribe" data-tier="s">
+            <img class="hero-portrait" src="assets/img/hero-ragnar.webp" alt="라그나르" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">라그나르</span>
+                <span class="pill s">S티어</span>
+                <span class="pill tribe">부족</span>
+                <span class="pill tier3">탱커</span>
+              </div>
+              <div class="hero-desc">전열 피해 감소 + 물리 피해 강력 대응. 서버 1일차부터 풀에 있어 무소과금도 4~5성 육성 용이.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 3★ 기용 / <strong>4★ 완성 → 5★ 장기 목표</strong></div>
+                <div><strong>스킬 순서:</strong> 3 → 2 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 서버 1일차 (1~27일차 유일 UR 1%)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card s-tier" data-faction="tribe" data-tier="s">
+            <img class="hero-portrait" src="assets/img/hero-charles-martel.webp" alt="샤를 마르텔" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">샤를 마르텔</span>
+                <span class="pill s">S티어</span>
+                <span class="pill tribe">부족</span>
+                <span class="pill tier3">서포터</span>
+              </div>
+              <div class="hero-desc">아군 5명 전체 공격력 버프 + 본인 스킬 쿨감. 딜러 코어 화력을 폭발시키는 필수 서포터.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 3★ 버프 기용 / <strong>4★ 패시브 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 2 → 3 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 서버 28일차 (0.5%)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card s-tier" data-faction="ranger" data-tier="s">
+            <img class="hero-portrait" src="assets/img/hero-edward.webp" alt="에드워드" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">에드워드</span>
+                <span class="pill s">S티어</span>
+                <span class="pill ranger">레인저</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">10연사 화살로 단일 대상 방어력 감소 중첩. 보스·몬스터·선봉대 최상위 메인 딜러.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 필수 완성</strong> (딜러는 4스킬 유무 차이 큼)</div>
+                <div><strong>스킬 순서:</strong> 2 → 1 → 3 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 시즌 4 (조기 확보 시 보스 랭킹 압도)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card s-tier" data-faction="legion" data-tier="s">
+            <img class="hero-portrait" src="assets/img/hero-frederick-i.webp" alt="프리드리히 1세" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">프리드리히 1세</span>
+                <span class="pill s">S티어</span>
+                <span class="pill legion">군단</span>
+                <span class="pill tier3">탱커</span>
+              </div>
+              <div class="hero-desc">전열 반격 + 피해 감소. 군단 영웅과 묶을수록 주둔·공격 시너지가 급상승.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 3★ 임시 / <strong>4★ 반격·생존 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 3 → 2 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 시즌 4</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card s-tier" data-faction="tribe" data-tier="s">
+            <img class="hero-portrait" src="assets/img/hero-joan-of-arc.webp" alt="잔 다르크" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">잔 다르크</span>
+                <span class="pill s">S티어</span>
+                <span class="pill tribe">부족</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">전술 피해 회오리로 다수 타격. 부족 진영의 핵심 메인 딜러(라그나르+샤를과 찰떡).</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 필수 완성</strong> (5★ 시 부족 덱 종결 딜러)</div>
+                <div><strong>스킬 순서:</strong> 2 → 1 → 3 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 서버 61일차 (0.14%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- A TIER -->
+          <div class="hero-card a-tier" data-faction="tribe" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-sanada-yukimura.webp" alt="사나다 유키무라" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">사나다 유키무라</span>
+                <span class="pill a">A티어</span>
+                <span class="pill tribe">부족</span>
+                <span class="pill tier3">탱커</span>
+              </div>
+              <div class="hero-desc">전열 방어력 상승. <strong>전사 패스(유료 130조각)</strong>로 초반 빠른 3~4성 육성이 가능한 부족 서브 탱커.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 전사 패스 활용 3★ → <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 3 → 2 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 서버 91일차 (또는 시즌1 62일차)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="ranger" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-saladin.webp" alt="살라딘" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">살라딘</span>
+                <span class="pill a">A티어</span>
+                <span class="pill ranger">레인저</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">적 후열 1인 집중 저격 + 공속 저하. PvP 공성에서 상대 핵심 딜러 암살 특화.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 완성</strong> (저격 딜 컷 중요)</div>
+                <div><strong>스킬 순서:</strong> PvP 2→1→3 / 보스 1→2→3</div>
+                <div><strong>주점 합류:</strong> 서버 91일차</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="legion" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-mulan.webp" alt="뮬란" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">뮬란</span>
+                <span class="pill a">A티어</span>
+                <span class="pill legion">군단</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">적 후열 3인 동시 타격. PvP에서 상대 후열 딜러·서포터를 조기 붕괴시키는 핵심 픽.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> PvP 2→1→3 / 보스 1→2→3</div>
+                <div><strong>주점 합류:</strong> 서버 61일차</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="ranger" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-alexander-nevsky.webp" alt="알렉산드르 넵스키" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">알렉산드르 넵스키</span>
+                <span class="pill a">A티어</span>
+                <span class="pill ranger">레인저</span>
+                <span class="pill tier3">탱커</span>
+              </div>
+              <div class="hero-desc">적 5명의 물리 피해 감소. 레인저 단일 덱에서 클레오파트라 짝꿍 전열 탱커로 최적.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 3★ 기용 / <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 3 → 2 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 서버 61일차</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="ranger" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-yi-sun-sin.webp" alt="이순신" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">이순신</span>
+                <span class="pill a">A티어</span>
+                <span class="pill ranger">레인저</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">적 5인 광역 전술 피해. 다수전·선봉대 웨이브 정리 및 레인저 풀덱 후열 딜러.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> PvP 2→1→3 / 보스 1→2→3</div>
+                <div><strong>주점 합류:</strong> 서버 61일차</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="legion" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-boudica.webp" alt="부디카" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">부디카</span>
+                <span class="pill a">A티어</span>
+                <span class="pill legion">군단</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">적 5인 광역 물리 피해. 군단 단일 덱·다수전 화력 핵심.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> PvP 2→1→3 / 보스 1→2→3</div>
+                <div><strong>주점 합류:</strong> 시즌 4</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="legion" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-harald-iii.webp" alt="하랄 3세" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">하랄 3세</span>
+                <span class="pill a">A티어</span>
+                <span class="pill legion">군단</span>
+                <span class="pill tier3">탱커</span>
+              </div>
+              <div class="hero-desc">적 도발 및 공격력 감소 제어형 탱커. 프리드리히 1세와 군단 전열 듀오 구성.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> 3★ 기용 / <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 3 → 2 → 1 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 시즌 2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="legion" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-hannibal-barca.webp" alt="한니발 바르카" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">한니발 바르카</span>
+                <span class="pill a">A티어</span>
+                <span class="pill legion">군단</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">최저 체력 적 추적 기본 공격. 빈사 적 마무리 및 보스전 보조 딜러.</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> 2 → 1 → 3 (PvP·보스 동일)</div>
+                <div><strong>주점 합류:</strong> 서버 61일차</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card a-tier" data-faction="tribe" data-tier="a">
+            <img class="hero-portrait" src="assets/img/hero-attila.webp" alt="아틸라" loading="lazy" />
+            <div class="hero-body">
+              <div class="hero-top">
+                <span class="hero-name">아틸라</span>
+                <span class="pill a">A티어</span>
+                <span class="pill tribe">부족</span>
+                <span class="pill tier3">딜러</span>
+              </div>
+              <div class="hero-desc">무작위 다수 대상 전술 피해. 부족 덱 심화 시 잔 다르크 다음 순위로 검토(조각 분산 금지).</div>
+              <div class="hero-specs">
+                <div><strong>성급 컷:</strong> <strong>4★ 완성</strong></div>
+                <div><strong>스킬 순서:</strong> PvP 2→1→3 / 보스 1→2→3</div>
+                <div><strong>주점 합류:</strong> 시즌 3</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚔️ 진영별 완성 1군 조합 (단일 진영 +20% 버프)</h2>
+        <div class="grid-3">
+          <div class="mini-box">
+            <div class="title">🏹 레인저 덱 (가장 범용적)</div>
+            <p><strong>전열:</strong> 클레오파트라 + 알렉산드르 넵스키<br><strong>후열:</strong> 에드워드 + 살라딘 + 이순신<br><span style="color:var(--muted); font-size:0.81rem;">※ 보스·주둔·PvP 모두 최상위. 영주는 모든 진영 취급으로 후열 대체 가능.</span></p>
+          </div>
+          <div class="mini-box">
+            <div class="title">🔥 부족 덱 (초반 육성 최고)</div>
+            <p><strong>전열:</strong> 라그나르 + 사나다 유키무라<br><strong>후열:</strong> 샤를 마르텔 + 잔 다르크 + 아틸라(또는 영주)<br><span style="color:var(--muted); font-size:0.81rem;">※ 라그나르·샤를·사나다 접근성이 좋아 무소과금~중과금 주력 추천.</span></p>
+          </div>
+          <div class="mini-box">
+            <div class="title">🛡️ 군단 덱 (PvP·주둔 특화)</div>
+            <p><strong>전열:</strong> 프리드리히 1세 + 하랄 3세<br><strong>후열:</strong> 뮬란 + 부디카 + 한니발 바르카<br><span style="color:var(--muted); font-size:0.81rem;">※ 후열 3인 저격(뮬란) + 반격 탱킹(프리드리히) 조합.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: RETAINERS, SCHOLAR TOWER & WAR ENGINE                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-systems" class="tab-panel">
+      <div class="card">
+        <h2>🏛️ 신하(Retainer) &amp; 상선 시스템 (v1.0.45 개편)</h2>
+        <p>기존 건물별 다수 주민(일꾼) 시스템이 <strong>신하(Retainer) 9개 직업군</strong>으로 통합되었습니다. 건물 종류당 최대 4명(레벨 1·5·10·15 해금), 본성은 특수 슬롯 2자리(해서웨이·드리앙)를 가집니다. (<a href="https://toplordshq.com/ko/guides/retainers-merchant-ship/" target="_blank" rel="noopener">Top Lords HQ 신하 가이드</a>)</p>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="mini-box">
+            <div class="title">👷 일반 신하 육성 최우선 직업군 (9종 중 TOP 4)</div>
+            <p>
+              1. <strong>외교관 (Diplomats):</strong> 연맹 지원(Help) 효율 극대화 → 모든 타이머 단축 1순위<br>
+              2. <strong>학자 (Scholars):</strong> 학자탑 연구 시간 단축 (연구 시작 직전 배치 필수)<br>
+              3. <strong>건축가 (Architects):</strong> 성·건물 건설 시간 단축<br>
+              4. <strong>의사 (Doctors):</strong> 병원 치료 속도·효율 향상<br>
+              <span style="color:var(--muted); font-size:0.81rem;">※ 창고·단순 자원 생산 신하(세금·목재·식량)에 토큰 낭비 금지! 같은 종류 건물을 2개 지어도 <strong>가장 높은 레벨 1개만</strong> 신하 슬롯을 엽니다.</span>
+            </p>
+          </div>
+          <div class="mini-box">
+            <div class="title">⛵ 상선 (Merchant Ship) 운영 팁</div>
+            <p>
+              • 화물 5종(건설·연구·신하·영웅·장식) 중 매 항해 3종 등장 → <strong>가장 급한 목표 화물 1종</strong> 반드시 선택 후 출항.<br>
+              • 기본 보상 칸 2개 + 신하를 선원으로 파견해 최대 <strong>4칸</strong> 개방.<br>
+              • <strong>핵심:</strong> 상선에 선원으로 보내도 <strong>본성·건물 배치 버프가 빠지지 않습니다!</strong> 무조건 꽉 채워 파견하세요.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎓 학자탑(Scholar Tower) 8대 연구 트리 우선순위 (170억 코인 절약법)</h2>
+        <p>학자탑 I은 레벨당 <strong>연구 속도 +1% (30레벨 +30%)</strong>를 제공합니다. <strong>학자탑 II(2번째 연구열)</strong>가 있다면 경제/연맹대결 + 병사/T10을 동시 진행하세요. (<a href="https://toplordshq.com/ko/guides/research-priorities/" target="_blank" rel="noopener">Top Lords HQ 연구 우선순위</a>)</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>순서</th><th>연구 트리</th><th>해금(학자탑 I)</th><th>총 비용</th><th>핵심 효과 및 절약 전략</th></tr></thead>
+            <tbody>
+              <tr class="highlight-row"><td><strong>1순위</strong></td><td><strong>경제 (Economy)</strong></td><td>Lv.1</td><td>2.69억 코인</td><td><strong>가장 싸고 효율 최고!</strong> 연구 속도 +20%, 건설 속도 +20%, 추가 생산 건물 해금. 무조건 최우선 완주.</td></tr>
+              <tr class="highlight-row"><td><strong>2순위</strong></td><td><strong>연맹 대결 (Alliance Duel)</strong></td><td>Lv.10</td><td>명예 훈장 12.3만</td><td>대결 점수 최대 +100%, 4~9단계 보상 해금, <strong>슈퍼 보상 달성 시 왕실 근위대(T10) 트리 개방!</strong></td></tr>
+              <tr><td><strong>3순위</strong></td><td><strong>병사 (Soldier)</strong></td><td>Lv.12</td><td>19억 코인</td><td>병사 HP·공격·방어 +20%. 초반 구간 가성비 우수.</td></tr>
+              <tr><td><strong>4순위</strong></td><td><strong>무역 마차 (Trade Wagons)</strong></td><td>Lv.12</td><td>1.88억 코인</td><td>마차 적재량·보호, Lv.24 추가 마차 해금.</td></tr>
+              <tr><td><strong>5순위</strong></td><td><strong>부대 (Squad) &amp; 영웅 (Heroes)</strong></td><td>Lv.18 / Lv.22</td><td>120억 / 224억</td><td>⭐ <strong>절약 팁:</strong> 3개 라인 중 <strong>1군(부대 1·4 라인)과 주력 1진영만</strong> 올리면 다음 칸 개방! 나머지 2라인 스킵 시 <strong>약 170억 코인 절약!</strong></td></tr>
+              <tr><td><strong>장기</strong></td><td><strong>왕실 근위대 (Royal Guard)</strong></td><td>Lv.15 + 슈퍼보상</td><td>145억 코인 + 훈장 45.8만</td><td><strong>T10 병사 해금 트리.</strong> 목재·식량 각 53.7억 추가 소모.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ 전쟁 병기(War Engine) 세팅 (1.0.46 패치 · 구 그리핀 개편)</h2>
+        <ul class="clean">
+          <li><strong>그리핀 → 전쟁 병기 전환</strong>: 기존 그리핀 육성 시스템이 전쟁 병기(War Engine)로 개편되었고, 보유 중이던 야수 고기·야수 코어는 자동 전환되었습니다.</li>
+          <li><strong>연맹 대결 1일차(월요일) 연계</strong>: 재료 소모는 <strong>월요일(정보 훈련)</strong>에 몰아 포인트를 이중 수급하세요.</li>
+          <li><strong>패스 구매 전 확인</strong>: 구 그리핀 패스가 상점에 남아 있더라도 전환된 전쟁 병기 재료 요구치를 인게임에서 먼저 확인 후 구매하세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: DAILY CHECKLIST                                                -->
+    <!-- ===================================================================== -->
+    <section id="tab-daily" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">✅ 매일 5분 무료 잼·보상 체크리스트</h2>
+          <button class="btn ghost" onclick="resetChecklist()">체크 초기화</button>
+        </div>
+        <p>브라우저에 자동 저장됩니다. (<a href="https://www.packsify.com/blogs/top-lords-free-gems" target="_blank" rel="noopener">Packsify 무료 잼 가이드</a> · <a href="https://toplordshq.com/ko/updates/1-0-45/" target="_blank" rel="noopener">1.0.45 루틴 반영</a>)</p>
+        <div style="display:grid; gap:8px;" id="checklist-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: SOURCES & LOG                                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-sources" class="tab-panel">
+      <div class="card">
+        <h2>📚 검증된 공략 출처 목록</h2>
+        <ul class="clean">
+          <li><strong>Top Lords HQ (데이터·공략)</strong>: <a href="https://toplordshq.com/ko/guides/special-workers/" target="_blank" rel="noopener">해서웨이·드리앙 가이드</a> · <a href="https://toplordshq.com/ko/guides/battle-passes/" target="_blank" rel="noopener">배틀패스·과금 계획</a> · <a href="https://toplordshq.com/ko/guides/hero-skills/" target="_blank" rel="noopener">UR 스킬·성급 컷</a> · <a href="https://toplordshq.com/ko/guides/tavern-recruitment/" target="_blank" rel="noopener">주점 합류 일정</a> · <a href="https://toplordshq.com/ko/guides/research-priorities/" target="_blank" rel="noopener">학자탑 연구 우선순위</a> · <a href="https://toplordshq.com/ko/guides/retainers-merchant-ship/" target="_blank" rel="noopener">1.0.45 신하·상선</a></li>
+          <li><strong>Top Lords Wiki (초상화·수치 DB)</strong>: <a href="https://toplordswiki.com/heroes/" target="_blank" rel="noopener">영웅 도감 및 초상화 에셋</a> · <a href="https://toplordswiki.com/buildings/scholar-tower-ii/" target="_blank" rel="noopener">학자탑 II 데이터</a></li>
+          <li><strong>Packsify 탑 로드 시리즈</strong>: <a href="https://www.packsify.com/blogs/top-lords-spending-guide" target="_blank" rel="noopener">과금 가이드</a> · <a href="https://www.packsify.com/blogs/top-lords-tier-list" target="_blank" rel="noopener">영웅 티어표</a> · <a href="https://www.packsify.com/blogs/top-lords-alliance-duel" target="_blank" rel="noopener">연맹 대결(VS)</a> · <a href="https://www.packsify.com/blogs/top-lords-shop-guide" target="_blank" rel="noopener">상점 가이드</a></li>
+          <li><strong>LDShop &amp; 국내 라운지</strong>: <a href="https://www.ldshop.gg/kr/blog/top-lords/top-lords-code.html" target="_blank" rel="noopener">LDShop 12월 쿠폰</a> · <a href="https://m.youtube.com/@Falcongaming018/videos" target="_blank" rel="noopener">Falcon OP 유튜브</a> · <a href="https://game.naver.com/lounge/Top_Lords" target="_blank" rel="noopener">네이버 공식 라운지</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>📝 일일 업데이트 변경 로그 (매일 00시 KST 자동 누적)</h2>
+        <ul class="clean" id="update-log">
+          <li><strong>2026-12-03 (v2.0 전면 개편)</strong>: 과금 우선순위를 실제 과금 전용 영구 가치(건설 인력 추가·학자탑 II·해서웨이 Lv.1/40/80 프리미엄 상자 컷·드리앙 Lv.20/60/100 컷·영웅 슈퍼 패스) 중심으로 전면 개편. UR 영웅 15종 + 해서웨이·드리앙 공식 초상화 이미지 삽입, 0~5성 조각/스킬 컷표, 학자탑 170억 코인 절약 연구 순서 및 1.0.45 상선·신하 9직업 가이드 추가.</li>
+          <li><strong>2026-12-03 (초판)</strong>: 132서버 공략집 초기 배포 및 12월 쿠폰(<code>THANKSM4Q9</code>) 수록.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      탑 로드(Top Lords) 132서버 종합 공략집 · GitHub Pages용 정적 웹페이지 · 매일 자정(00:00 KST) 자동 업데이트 대상
+    </footer>
+  </div>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Coupon Copy
+    function copyCoupon() {
+      const code = document.getElementById('coupon-text').textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        alert('쿠폰 코드 ' + code + ' 가 복사되었습니다!');
+      }).catch(() => {
+        prompt('아래 코드를 복사하세요:', code);
+      });
+    }
+
+    // Hero Filter
+    function filterHeroes(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#hero-grid .hero-card').forEach(card => {
+        if (filter === 'all') {
+          card.style.display = '';
+        } else if (filter === 's-only') {
+          card.style.display = card.dataset.tier === 's' ? '' : 'none';
+        } else {
+          card.style.display = card.dataset.faction === filter ? '' : 'none';
+        }
+      });
+    }
+
+    // Daily Checklist (localStorage)
+    const CHECK_KEY = 'toplords_132_daily_v2';
+    const checklistItems = [
+      '🎁 VIP 화면 매일 무료 선물 수령 (VIP 포인트 100~300pt + 자원/가속 + VIP 10부터 UR 만능 조각)',
+      '👑 정무관 해서웨이 이벤트 무료 상자 수령 & 첩보(Intel) 임무 완료 (누적 상한 300개 주의)',
+      '⛵ 상선(Merchant Ship) 목표 화물 선택 후 신하 선원 풀 파견 (성 배치 버프 유지됨)',
+      '🙏 왕 찬양(Royal Favor) 주 5회 무료 버프 사용 (월요일 00:00 초기화)',
+      '🏗️ 건설 대기열(2~3열) & 학자탑(I·II) 빈 시간 없이 가동 — 연맹 지원(Help) 먼저 받기',
+      '🛒 연맹 상점 주간 범용 UR 조각(5개) & 명예 상점 UR 도면/조각 우선 구매',
+      '⚔️ 연맹 대결(VS) 요일 테마 확인 (목: 영웅 조각/메달 · 토: 적 섬멸 4점)',
+      '🎟️ 배틀패스 일일 임무 완료 (20레벨 9,000 EXP 달성 확인 후 유료 트랙 구매)'
+    ];
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+      const wrap = document.getElementById('checklist-container');
+      wrap.innerHTML = '';
+      checklistItems.forEach((text, i) => {
+        const done = !!saved[i];
+        const label = document.createElement('label');
+        label.className = 'check-item' + (done ? ' done' : '');
+        label.innerHTML = `<input type="checkbox" ${done ? 'checked' : ''} /><span>${text}</span>`;
+        label.querySelector('input').addEventListener('change', (e) => {
+          saved[i] = e.target.checked;
+          localStorage.setItem(CHECK_KEY, JSON.stringify(saved));
+          label.classList.toggle('done', e.target.checked);
+        });
+        wrap.appendChild(label);
+      });
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem(CHECK_KEY);
+      renderChecklist();
+    }
+
+    renderChecklist();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+name: Daily Top Lords Guide Update (00:00 KST)
+
+on:
+  schedule:
+    - cron: '0 15 * * *' # 매일 00:00 KST (15:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run daily guide updater
+        run: python3 scripts/auto_update.py
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "chore: daily guide auto-update ($(TZ='Asia/Seoul' date +'%Y-%m-%d'))"
+            git push
+          else
+            echo "No changes to commit."
+          fi
